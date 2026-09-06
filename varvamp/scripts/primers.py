@@ -345,7 +345,7 @@ def filter_kmer_direction_dependend(direction, kmer, ambiguous_consensus):
         amb_kmer_seq = rev_complement(ambiguous_consensus[kmer[1]:kmer[2]])
     # filter kmer
     return (
-        (calc_hairpin(kmer_seq).tm <= config.PRIMER_HAIRPIN)
+        (calc_hairpin(kmer_seq).dg >= config.PRIMER_HAIRPIN)
         and (config.PRIMER_GC_END[0] <= calc_end_gc(kmer_seq) <= config.PRIMER_GC_END[1])
         and not is_three_prime_ambiguous(amb_kmer_seq)
     )
